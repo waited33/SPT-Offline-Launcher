@@ -3,11 +3,6 @@
 一个用于 SPT（Single Player Tarkov）的中英文双语一键启动器。
 A bilingual (Chinese / English) one-click launcher for SPT (Single Player Tarkov).
 
-![version](https://img.shields.io/badge/version-1.3.0-blue)
-![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
-
----
 
 ## 中文说明
 
@@ -39,19 +34,7 @@ A bilingual (Chinese / English) one-click launcher for SPT (Single Player Tarkov
 
 > SPT 服务端本身依赖 .NET 10，因此游戏环境通常已具备运行时。
 
-### 工作原理
 
-启动器通过 SPT 服务器的本地接口完成档案操作，然后以标准参数直接启动游戏：
-
-```
-GET  https://127.0.0.1:6969/launcher/v2/profiles
-GET  https://127.0.0.1:6969/launcher/v2/types
-PUT  https://127.0.0.1:6969/launcher/v2/register  {"username":"...","edition":"..."}
-PUT  https://127.0.0.1:6969/launcher/v2/login     {"username":"..."}
-
-EscapeFromTarkov.exe -force-gfx-jobs native -token=<profileId>
-  -config={'BackendUrl':'https://127.0.0.1:6969','Version':'live','MatchingVersion':'live'}
-```
 
 ### 配置文件
 
@@ -116,21 +99,7 @@ Settings live in `%APPDATA%\SPT启动器\settings.ini`. Delete the file to reset
 
 ---
 
-## Build from source / 从源码构建
 
-```bash
-cd Source
-# Self-contained single file
-dotnet publish -c Release -r win-x64 --self-contained true \
-  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true \
-  -o ../build/self-contained
-
-# Framework-dependent single file
-dotnet publish -c Release -r win-x64 --self-contained false \
-  -p:PublishSingleFile=true -o ../build/slim
-```
-
-Requirements: .NET SDK 10.0+ / 需要 .NET SDK 10.0 或更高版本。
 
 ## License
 
